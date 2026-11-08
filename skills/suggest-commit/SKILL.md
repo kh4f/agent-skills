@@ -1,6 +1,6 @@
 ---
 name: suggest-commit
-description: Suggest a conventional commit message from staged Git changes
+description: Suggest a conventional commit message from staged changes
 ---
 
 ## Workflow
