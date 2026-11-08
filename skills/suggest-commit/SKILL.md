@@ -14,8 +14,8 @@ description: Suggest a conventional commit message from staged Git changes
 ### Style
 - Use American English
 - Do not hard-wrap lines
-- Use backticks for code entities and paths
-- Preserve official capitalization of tech/brand names (e.g., Node.js, GitHub, Bun, tsdown)
+- Use backticks for literal technical text (e.g., commands, flags, paths, files, packages, env vars, keys, values)
+- In prose, keep official capitalization of tech/brand names, without backticks (e.g., Node.js, GitHub, Bun, tsdown)
 
 ### Format
 ```markdown
