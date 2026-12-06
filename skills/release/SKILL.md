@@ -42,7 +42,7 @@ description: Release a new version of the project
   - `📋 Docs`
   - `🎨 Style`
   - `📦 Distribution`
-- If there is no previous tag (i.e. this is the first release), label the link `Commits` and point it to `<repo_url>/commits/<new_tag>`.
+- If there is no previous tag (i.e. this is the first release), point the diff link to `<repo_url>/commits/<new_tag>`.
 
 ### Examples
 
