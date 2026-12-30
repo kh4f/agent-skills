@@ -17,7 +17,7 @@ description: Release a new version of the project
 ## v<new version>
 
 ### <Category>
-- **<Short summary>**: <concise description, optionally with sub-bullets>. [🡥](<commit url>) [#<issue number>](<issue url>)
+- **<Short summary>**: <concise description, optionally with sub-bullets>. [🡥](<short commit url>) [#<issue number>](<issue url>)
 
 **<sub><YYYY-MM-DD>&ensp;•&ensp;[Diff](<repo url>/compare/<old tag>...<new tag>)</sub>**
 ```
