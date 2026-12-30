@@ -4,34 +4,22 @@ description: Release a new version of the project
 ---
 
 ## Workflow
-
-1. **Analyze Commits & Bump Version**
-  - Retrieve commits since the latest version tag
-  - Determine the next semantic version
-  - Bump it in all relevant manifests
-2. **Generate Changelog**
-  - Keep only user-facing changes
-  - Write a polished entry following the [Changelog Guidelines](#changelog-guidelines) and prepend it to `CHANGELOG.md`
-3. **Review**
-  - Ask the user for edits or to proceed
-  - If the user requests edits, apply them and ask again
-4. **Commit & Tag**
-  - On confirmation, run:
-    - `git add -A`
-    - `git commit -m "chore(release): <NEW_TAG>"`
-    - `git tag <NEW_TAG> -m ""`
+1. Determine the next semantic version from commits since the latest version tag
+2. Bump it in all relevant manifests
+3. Add a polished entry for user-facing changes to `CHANGELOG.md`, following the guidelines below
+4. Ask for confirmation
+5. Run `git add -A && tag=<new tag> && git commit -m "chore(release): $tag" && git tag $tag -m ""`
 
 ## Changelog Guidelines
 
-### Template
-
+### Format
 ```markdown
-## <new_tag>
+## v<new version>
 
-### <emoji> <Category>
-- **<Short summary>**: <concise description, optionally with sub-bullets>. [🡥](<commit_url>) [#<issue_number>](<issue_url>)
+### <Category>
+- **<Short summary>**: <concise description, optionally with sub-bullets>. [🡥](<commit url>) [#<issue number>](<issue url>)
 
-**<sub><YYYY-MM-DD>&ensp;•&ensp;[Diff](<repo_url>/compare/<old_tag>...<new_tag>)</sub>**
+**<sub><YYYY-MM-DD>&ensp;•&ensp;[Diff](<repo url>/compare/<old tag>...<new tag>)</sub>**
 ```
 
 - Group changes by category:
@@ -42,10 +30,9 @@ description: Release a new version of the project
   - `📋 Docs`
   - `🎨 Style`
   - `📦 Distribution`
-- If there is no previous tag (i.e. this is the first release), point the diff link to `<repo_url>/commits/<new_tag>`.
+- If there is no previous tag (i.e. this is the first release), point the diff link to `<repo url>/commits/<new tag>`.
 
 ### Examples
-
 ```markdown
 ## v3.2.3
 
