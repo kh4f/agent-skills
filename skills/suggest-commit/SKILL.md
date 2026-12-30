@@ -1,21 +1,17 @@
 ---
 name: suggest-commit
-description: Suggest a conventional commit message from staged changes
+description: Suggest a conventional commit message from Git changes
 ---
 
-## Workflow
-1. Analyze only staged git changes
-2. Use any user note as supporting context for intent, motivation, or footer details
-3. Follow the commit message guidelines below
-4. Produce a commit message in a fenced `markdown` code block
+Suggest a commit message from staged Git changes (or unstaged if nothing is staged) in a Markdown code block, following the guidelines:
 
 ## Commit Message Guidelines
 
 ### Style
 - Use American English
 - Do not hard-wrap lines
-- Use backticks for literal technical text (e.g., commands, flags, paths, files, packages, env vars, keys, values)
-- In prose, keep official capitalization of tech/brand names, without backticks (e.g., Node.js, GitHub, Bun, tsdown)
+- Use backticks for literal technical text (including in the subject; e.g., commands, flags, paths, files, packages, env vars, keys, values)
+- Keep official capitalization of product names, without backticks (e.g., Node.js, GitHub, Bun, tsdown)
 
 ### Format
 ```markdown
@@ -28,104 +24,77 @@ description: Suggest a conventional commit message from staged changes
 <footer>
 ```
 
-- `<type>`, `<scope>`, and `<subject>` are mandatory
-- `<body>`, `<breaking changes>`, and `<footer>` are optional
-
-### Header
+`<type>` and `<subject>` are mandatory.
 
 #### `type`
-Pick the best match for the primary intent of the change:
+Best match: `feat`, `fix`, `refactor`, `perf`, `style`, `chore`, `build`, `test`, `ci`, `cd`, `docs`.
 
-1. `feat`: add a new user-facing capability
-2. `fix`: correct broken or incorrect behavior
-3. `refactor`: improve code or structure
-4. `perf`: improve performance
-5. `style`: change formatting, styling, or purely visual presentation
-6. `chore`: perform maintenance, dependency, tooling, or housekeeping work
-7. `build`: change build tooling, packaging, or bundling behavior
-8. `test`: add or update tests
-9. `ci`: change CI workflows or automation
-10. `docs`: add or update documentation
+Use `style` for formatting, styling, and purely visual changes.
 
 #### `scope`
-Choose the narrowest stable area that best describes the change.
-
-Prefer a feature or subsystem name.
+Narrowest stable area (prefer feature or subsystem). Omit if unclear.
 
 #### `subject`
-The subject should be:
-- imperative
-- present-tense
-- lowercase (except for proper nouns, acronyms, and official tech/brand names)
-- concise and specific
-- free of a trailing period
-
-Prefer the outcome over implementation trivia. Good subjects usually start with verbs like `add`, `fix`, `update`, `remove`, `refactor`, `rename`, `improve`, and similar verbs.
-
-### Details
+- imperative mood
+- lowercase (except proper nouns, acronyms, and product names)
+- no trailing period
+- prefer the outcome over implementation
 
 #### `body`
-Skip the body if the header is self-explanatory.
+Add if the reason or context needs explaining.
 
-Add a body when:
-- the reason for the change is not obvious from the subject
-- the behavior change needs a little extra context
-- the user supplied motivation is worth preserving
-
-#### `BREAKING CHANGE`
-If the change is breaking:
-- add `!` before the colon in the header
-- add a `BREAKING CHANGE:` section in the details
-
-Use `BREAKING CHANGE:` only when the diff clearly introduces an incompatible API, config, CLI, output, or behavior change.
-
-For multiple breaking changes, use bullet points after `BREAKING CHANGE:`.
+#### `breaking changes`
+For breaking changes, add `!` before the colon in the header and add `BREAKING CHANGE: <description>` (for multiple changes, list them as bullets).
 
 #### `footer`
-Add a footer when the user asks to include issue or PR references.
+Add issue/PR references if any: `Fixes/Closes/Refs #123`.
 
-Typical footer verbs:
-- `Fixes #123`
-- `Closes #123`
-- `Refs #123`
-
-### Commit Message Examples
+### Examples
 ```markdown
 feat(playlist-sorting): auto-refresh grid on playlist rename
 
 Monitor `browse/edit_playlist` requests and refresh the grid to reflect updated playlist names.
-```
 
-```markdown
-fix(changelog-gen): use correct content for `BREAKING CHANGES` section
-
-Previously, when a commit had a `breakingChanges` property, the changelog would incorrectly display the commit's `subject` in the `BREAKING CHANGES` section instead of the actual `breakingChanges` content.
-
-Fixes #123
-```
-
-```markdown
-test(cli): use `runCli` function instead of executing `dist/cli.js`
-
-Remove the need for building the project before running tests.
+Closes #123
+Closes #456
 ```
 
 ```markdown
 feat(config)!: add support for multiple profiles with CLI `--profile` flag
 
 BREAKING CHANGE: Changed alias for `prerelease` option to `P` to reserve `p` for the new `--profile` option.
-
-Closes #123
 ```
 
 ```markdown
-refactor(config)!: simplify config by always reading current version from `package.json`
+feat(empty-folders): add option to hide empty folders
 
-BREAKING CHANGE: The `packageFiles` option has been removed. The current version is now always read from `package.json`.
+Add a `hideEmptyFolders` setting (disabled by default) that hides folders containing no files at any depth.
+
+Newly created folders stay visible and dimmed while being named, then hide once focus leaves them (with a 10-second fallback timeout). Emptiness is derived from the vault structure and cached, with invalidation on create, delete, and rename events.
+
+Refs #123
 ```
 
 ```markdown
-refactor(changelog-gen)!: replace `stdout` and `outputFile` options with unified `output`
+fix(sort-menu): detect the nested file explorer's sort menu in Obsidian 1.16 mobile
 
-BREAKING CHANGE: The `stdout` and `outputFile` options have been removed from changelog configuration. Use the new `output` option with `stdout` for console output or a file path string for file output.
+Obsidian 1.16 mobile places the `Sort` action in a submenu under `More` options. Identify the file explorer through the active drawer container and replace the submenu with Flexplorer's sort controls.
+```
+
+```markdown
+test(cli): run tests without building the project
+
+Use the `runCli` function instead of executing `dist/cli.js`.
+```
+
+```markdown
+docs(credits): link to other closed labeled issues
+```
+
+```markdown
+style(log): format sizes in bytes with aligned labels
+```
+
+```markdown
+cd: use changelog entries as release notes
 ```
